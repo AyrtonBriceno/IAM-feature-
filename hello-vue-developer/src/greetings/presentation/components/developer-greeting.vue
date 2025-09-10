@@ -1,28 +1,38 @@
-<script setup lang="ts">
+<script setup lang="js">
 
 /**
- * If either the first name or last name is missing, it greets as "Anonymous Developer".
- * If either the firts name or last name is provided, it uses the Developer entity to generate the full name and greets accordingly.
+ * @component
+ *
+ * @name developer-greeting
+ * @description
+ * A Vue.js component that greets a developer by their full name.
+ * If either the first name or last name is missing, it greets as "Anonymous Developer"
  */
-  import {computed} from "vue";
-  import {Developer} from "../../domain/model/developer.entity.js";
+import {computed} from "vue";
+import {Developer} from "../../domain/model/developer.entity.js";
 
-  const props = defineProps(['firstName', 'lastName']);
 /**
- * greeting - A computed property that generate a greeting message.
- * If either the first name or las name is
+ * props - The properties accepted by the component.
+ * It includes firstName and lastName, both of which are optional strings.
+ * @type {Prettify<Readonly<{[key in string]?: any}>>}
+ */
+const props = defineProps(['firstName', 'lastName']);
+
+/**
+ * greeting - A computed property that generates a greeting message.
+ * If either the first name or last name is
  * @type {computed}
  */
 const greeting = computed(() => {
-    if (!props.firstName?.trim() || !props.lastName?.trim())
-      return 'Hello Anonymous Developer';
-    const developer = new Developer(props.firstName, props.lastName);
-    return `Congrats ${developer.fullName}! You are a Vue.js Developer!`;
-  })
+  if (!props.firstName?.trim() || !props.lastName?.trim())
+    return 'Hello Anonymous Developer';
+  const developer = new Developer(props.firstName, props.lastName);
+  return `Congrats ${developer.fullName}! You are a Vue.js Developer`;
+})
 </script>
 
 <template>
-  <p>{{greeting}}</p>
+  <p>{{ greeting }}</p>
 </template>
 
 <style scoped>
